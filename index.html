@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>1</title>
+</head>
+<body>
+    <h2>Три простые асинхронные функции</h2>
+    <button onclick="start()">Запустить</button>
+    <div id="result"></div>
+
+    <script>
+        async function task1() {
+            console.log("Задача 1 началась");
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            console.log("Задача 1 закончилась");
+            return "Результат 1";
+        }
+
+        async function task2() {
+            console.log("Задача 2 началась");
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            console.log("Задача 2 закончилась");
+            return "Результат 2";
+        }
+
+        async function task3() {
+            console.log("Задача 3 началась");
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            console.log("Задача 3 закончилась");
+            return "Результат 3";
+        }
+
+        async function start() {
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "Начинаю выполнение...<br>";
+
+            const r1 = await task1();
+            resultDiv.innerHTML += "✓ " + r1 + "<br>";
+            const r2 = await task2();
+            resultDiv.innerHTML += "✓ " + r2 + "<br>";
+            const r3 = await task3();
+            resultDiv.innerHTML += "✓ " + r3 + "<br>";
+
+            resultDiv.innerHTML += "<b>Все задачи выполнены!</b>";
+        }
+    </script>
+</body>
+</html>
